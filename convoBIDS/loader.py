@@ -1,7 +1,7 @@
 """A simple plugin loader"""
 
 import importlib
-
+from pydantic import BaseModel
 class PluginInterface:
     """A plugin has a single function called initialize."""
     
@@ -12,9 +12,11 @@ class PluginInterface:
 def import_module(name: str) -> PluginInterface:
     return importlib.import_module(name) #type: ignore
 
+def import_schema(name: str) -> BaseModel:
+    return importlib.import_module(name) #type: ignore
+
 def load_plugins(plugins: list[str]):
     """Load the plugins defined in the plugin list"""
     for plugin_name in plugins:
         plugin = import_module(plugin_name)
         plugin.initialize()
-        

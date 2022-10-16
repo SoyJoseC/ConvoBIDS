@@ -15,15 +15,14 @@ def unregister(conversor_name: str):
     """
     conversor_creation_funcs.pop(conversor_name, None)
     
-def create(arguments: dict[str, Any]) -> Conversor:
+def create(conversor_name: str) -> Conversor:
     """Create a conversor given a dictionary of arguments."""
     
-    args_copy = arguments.copy()
-    conversor_name = args_copy.pop("name")
+    _name = conversor_name
     try:
-        creation_func = conversor_creation_funcs[conversor_name]
-        return creation_func(**args_copy)
+        creation_func = conversor_creation_funcs[_name]
+        return creation_func()
     except KeyError:
-        raise ValueError(f"Unknown conversor name{conversor_name!r}") from None
+        raise ValueError(f"Unknown conversor name{_name!r}") from None
         #None for avoiding context error of pylint
     

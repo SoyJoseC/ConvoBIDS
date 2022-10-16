@@ -1,6 +1,7 @@
 from asyncore import write
 from fastapi import FastAPI
 from convoBIDS.eeg_mne import eeg_mne
+from convoBIDS.conversion import conv
 from convoBIDS import factory, loader
 import uvicorn
 import json
@@ -12,7 +13,10 @@ app = FastAPI(
 )
 
 app.include_router(eeg_mne)
+app.include_router(conv)
 
+
+    
 def main()->None:
     with open("./converters.json") as file:
         data = json.load(file)
