@@ -22,24 +22,29 @@ from mne_bids import (write_raw_bids, BIDSPath,
                     print_dir_tree)
 from mne_bids.stats import count_events
 from pyparsing import original_text_for
+from schemas.eeg_mne_schema import Conversor
 
-class Conversor(BaseModel):
-    folder_name: str
-    origin: str
-    subjects: list[int]
-    powerlinefreq: int
-    runs_amount: int
+# class Conversor(BaseModel):
+#     folder_name: str
+#     origin: str
+#     subjects: list[int]
+#     powerlinefreq: int
+#     runs_amount: int
+#     task: str
+#     session: str
 
-    class Config:
-        schema_extra = {
-            "example": {
-                "folder_name": "lab_study_1",
-                "origin": "C:\\Users\\AD\\mne_data\\MNE-eegbci-data",
-                "subjects": [1,2,5],
-                "powerlinefreq": 50,
-                "runs_amount": 14
-            }
-        }
+#     class Config:
+#         schema_extra = {
+#             "example": {
+#                 "folder_name": "lab_study_1",
+#                 "origin": "C:\\Users\\AD\\mne_data\\MNE-eegbci-data",
+#                 "subjects": [1,2,5],
+#                 "powerlinefreq": 50,
+#                 "runs_amount": 14,
+#                 "task": "MotorImagery",
+#                 "session": "01"
+#             }
+#         }
 
 @dataclass
 class Eeg_MNE_Conversor:
@@ -47,7 +52,7 @@ class Eeg_MNE_Conversor:
     def __init__(self) -> None:
         self.schema = Conversor
     
-    async def convert(self, folder_name: str,  origin: str , subjects: str, powerlinefreq: int, runs_amount: int=1):
+    async def convert(self, folder_name: str,  origin: str , subjects: str, powerlinefreq: int, runs_amount: int, task: str, session: str = '01'):
             """BIDS conversion for group studies
             
             Here, we show how to do BIDS conversion for group studies.
@@ -118,7 +123,7 @@ class Eeg_MNE_Conversor:
                     raw.info['line_freq'] = int(powerlinefreq)  # specify power line frequency
                     raw_list.append(raw)
                     bids_path = BIDSPath(subject=f'{subject_id:03}',
-                                        session='01', task='MotorImagery',
+                                        session=session, task=task,
                                         run=f'{run_map[run]:02}',
                                         root=bids_root)
                     bids_list.append(bids_path)

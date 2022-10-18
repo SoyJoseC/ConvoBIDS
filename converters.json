@@ -3,6 +3,10 @@
         {
             "location": "plugins.eeg_mne",
             "schema_location": "schemas.eeg_mne_schema"
-        }
+        },
+    "dcm2bids":{
+            "location": "",
+            "schema_location": ""
+    }
     
 }

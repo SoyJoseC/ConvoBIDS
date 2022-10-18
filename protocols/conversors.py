@@ -5,4 +5,7 @@ class Conversor(Protocol):
     output_dir: str
 
     def convert(self):
-        """Convert a given input DICOM folder into a BIDS dataset to a given output folder"""
+        """Convert a given input DICOM folder into a BIDS dataset to a given output folder."""
+        
+    def get_schema(self):
+        """Return a schema(BaseModel) containing a description of the paramaeters needed."""

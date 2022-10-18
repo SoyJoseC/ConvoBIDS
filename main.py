@@ -1,6 +1,5 @@
 from asyncore import write
 from fastapi import FastAPI
-from convoBIDS.eeg_mne import eeg_mne
 from convoBIDS.conversion import conv
 from convoBIDS import factory, loader
 import uvicorn
@@ -12,7 +11,7 @@ app = FastAPI(
     version='0.0.1'
 )
 
-app.include_router(eeg_mne)
+# app.include_router(eeg_mne)
 app.include_router(conv)
 
 

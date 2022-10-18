@@ -7,6 +7,8 @@ class Conversor(BaseModel):
     subjects: list[int]
     powerlinefreq: int
     runs_amount: int
+    task: str
+    session: str
 
     class Config:
         schema_extra = {
@@ -15,7 +17,9 @@ class Conversor(BaseModel):
                 "origin": "C:\\Users\\AD\\mne_data\\MNE-eegbci-data",
                 "subjects": [1,2,5],
                 "powerlinefreq": 50,
-                "runs_amount": 14
+                "runs_amount": 14,
+                "task": "MotorImagery",
+                "session": "01"
             }
         }
 
