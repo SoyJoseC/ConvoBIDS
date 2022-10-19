@@ -22,8 +22,19 @@ def conversor_select(name: str)->None:
         file.close()
         with open("./config.json", 'w') as f:
             json.dump(data, f, indent=2)
-            f.close()        
-
+            f.close()
+                    
+@conv.get("/conversors")
+def conversors_list():    
+    with open("./converters.json") as file:
+        data = json.load(file)
+        print(list(data.keys()))
+        
+        conversor_list = {
+            "conversors": list(data.keys())
+        }
+        
+        return conversor_list
 
 with open("./converters.json") as file:
     data = json.load(file)

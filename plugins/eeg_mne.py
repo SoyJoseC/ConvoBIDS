@@ -24,27 +24,6 @@ from mne_bids.stats import count_events
 from pyparsing import original_text_for
 from schemas.eeg_mne_schema import Conversor
 
-# class Conversor(BaseModel):
-#     folder_name: str
-#     origin: str
-#     subjects: list[int]
-#     powerlinefreq: int
-#     runs_amount: int
-#     task: str
-#     session: str
-
-#     class Config:
-#         schema_extra = {
-#             "example": {
-#                 "folder_name": "lab_study_1",
-#                 "origin": "C:\\Users\\AD\\mne_data\\MNE-eegbci-data",
-#                 "subjects": [1,2,5],
-#                 "powerlinefreq": 50,
-#                 "runs_amount": 14,
-#                 "task": "MotorImagery",
-#                 "session": "01"
-#             }
-#         }
 
 @dataclass
 class Eeg_MNE_Conversor:
