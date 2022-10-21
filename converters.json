@@ -5,8 +5,8 @@
             "schema_location": "schemas.eeg_mne_schema"
         },
     "dcm2bids":{
-            "location": "",
-            "schema_location": ""
+            "location": "plugins.dcm2bids_plugin",
+            "schema_location": "schemas.dcm2bids_schema"
     }
     
 }
