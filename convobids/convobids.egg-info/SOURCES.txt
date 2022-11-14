@@ -1,0 +1,6 @@
+setup.py
+convobids.egg-info/PKG-INFO
+convobids.egg-info/SOURCES.txt
+convobids.egg-info/dependency_links.txt
+convobids.egg-info/requires.txt
+convobids.egg-info/top_level.txt
