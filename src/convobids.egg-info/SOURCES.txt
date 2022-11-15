@@ -1,0 +1,10 @@
+setup.py
+src/convobids/__init__.py
+src/convobids/app.py
+src/convobids/ped.py
+src/convobids.egg-info/PKG-INFO
+src/convobids.egg-info/SOURCES.txt
+src/convobids.egg-info/dependency_links.txt
+src/convobids.egg-info/entry_points.txt
+src/convobids.egg-info/requires.txt
+src/convobids.egg-info/top_level.txt

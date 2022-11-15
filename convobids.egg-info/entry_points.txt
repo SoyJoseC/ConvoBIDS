@@ -1,0 +1,4 @@
+[console_scripts]
+convobids = convobids.app:main
+ped = convobids.ped:run
+
