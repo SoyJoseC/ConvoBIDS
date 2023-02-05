@@ -13,8 +13,8 @@ setup(
     ],
     entry_points={
         'console_scripts': [
-            'convobids = convobids.app:main',
-            'ped = convobids.ped:run'
+            'convobids = src.convobids.app:main',
+            'ped = src.convobids.ped:run'
         ]
     }
 )
